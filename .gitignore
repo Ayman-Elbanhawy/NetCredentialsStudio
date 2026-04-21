@@ -1,5 +1,13 @@
 *.swp
-*.pyc
-*.pcap
-*.txt
 *~
+*.pcap
+*.pcapng
+*.pyc
+__pycache__/
+.venv/
+
+exports/*
+!exports/.gitkeep
+
+NetCredentialsStudioData/*
+!NetCredentialsStudioData/.gitkeep

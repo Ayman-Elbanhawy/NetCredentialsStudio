@@ -1,65 +1,61 @@
-Thoroughly sniff passwords and hashes from an interface or pcap file. Concatenates fragmented packets and does not rely on ports for service identification. 
+# Net Credentials Studio
 
-| Screenshots |
-|:-----:|
-| ![Screenie1](http://imgur.com/opQo7Bb.png) |
-| ![Screenie2](http://imgur.com/Kl5I6Ju.png) |
+Net Credentials Studio is a Windows-focused desktop interface for authorized packet capture review and PCAP analysis. It packages a Python 3 / Qt workflow around credential-marker discovery, live capture monitoring, filtering, charting, and export features.
 
-### Sniffs
+Repository: <https://github.com/Ayman-Elbanhawy/NetCredentialsStudio>
 
-* URLs visited
-* POST loads sent
-* HTTP form logins/passwords
-* HTTP basic auth logins/passwords
-* HTTP searches
-* FTP logins/passwords
-* IRC logins/passwords
-* POP logins/passwords
-* IMAP logins/passwords
-* Telnet logins/passwords
-* SMTP logins/passwords
-* SNMP community string
-* NTLMv1/v2 all supported protocols: HTTP, SMB, LDAP, etc.
-* Kerberos
+## Ownership
 
-### Examples
+Maintained for this public repository by Ayman Elbanhawy / Softwaremile.com.
 
-Auto-detect the interface to sniff
+## Features
 
-`sudo python net-creds.py`
+- Live capture using Scapy and Npcap-compatible interfaces
+- Offline `.pcap` and `.pcapng` analysis
+- Credential event table with optional secret masking
+- Protocol and keyword filtering
+- Real-time protocol and timeline charts
+- CSV, JSON, and encrypted export options
+- Local HTML help and GitHub repository links available from the application
 
-Choose eth0 as the interface
+## Project Layout
 
-`sudo python net-creds.py -i eth0`
+- `netcredentials_studio/` - Qt desktop application package
+- `net-creds.py` - reference legacy script retained in the repository
+- `docs/help/index.html` - professional HTML help set for the current desktop app
+- `exports/` - default export destination
+- `NetCredentialsStudioData/` - local writable settings folder
+- `StartMe.bat` - Windows launcher that provisions the virtual environment and starts the GUI
 
-Ignore packets to and from 192.168.0.2
+## Quick Start
 
-`sudo python net-creds.py -f 192.168.0.2`
+1. Install Python 3.11+ on Windows.
+2. Install Npcap if you want to perform live capture.
+3. Run `StartMe.bat`.
 
-Read from pcap
+The launcher creates `.venv`, installs dependencies from `requirements-studio.txt`, compiles the package, and opens the application.
 
-`python net-creds.py -p pcapfile`
+## Running Manually
 
-
-#### OS X
-
-Credit to [epocs](https://github.com/epocs):
-
-```bash
-sudo easy_install pip
-sudo pip install scapy
-sudo pip install pcapy
-brew install libdnet --with-python
-mkdir -p /Users/<username>/Library/Python/2.7/lib/python/site-packages
-echo 'import site; site.addsitedir("/usr/local/lib/python2.7/site-packages")' >> /Users/<username>/Library/Python/2.7/lib/python/site-packages/homebrew.pth
-sudo pip install pypcap
-brew tap brona/iproute2mac
-brew install iproute2mac
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install --upgrade pip setuptools wheel
+.venv\Scripts\python -m pip install -r requirements-studio.txt
+.venv\Scripts\python -m compileall netcredentials_studio
+.venv\Scripts\python -m netcredentials_studio
 ```
 
-Then replace line 74 '/sbin/ip' with '/usr/local/bin/ip'.
+## Usage Notes
 
+- Use this tool only on networks and captures you own or are explicitly authorized to audit.
+- Live capture on Windows usually requires Administrator privileges.
+- Captured secrets remain in memory until the session is cleared or the application exits, unless you export them.
+- The encrypted export feature writes both the encrypted payload and a separate `.key` file beside it.
 
-#### Thanks
-* Laurent Gaffie
-* psychomario
+## Documentation
+
+Open the local help set at [`docs/help/index.html`](docs/help/index.html), or use the in-app `Help` menu.
+
+## Licensing
+
+The canonical license text remains in the root [`LICENSE`](LICENSE) file. The GitHub-facing [`LICENSE.md`](LICENSE.md) file summarizes that arrangement for repository visitors.

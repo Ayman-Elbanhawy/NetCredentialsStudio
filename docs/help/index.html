@@ -1,0 +1,396 @@
+<!--
+    NetCredentials Studio help document
+    Copyright (c) Ayman Elbanhawy / Softwaremile.com
+    Code updates by OpenAI Codex for repository modernization and documentation.
+    Repository: https://github.com/Ayman-Elbanhawy/NetCredentialsStudio
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NetCredentials Studio Help</title>
+    <style>
+        :root {
+            --bg: #0d1726;
+            --panel: #132238;
+            --panel-2: #1c304d;
+            --text: #eef6ff;
+            --muted: #a8bfd8;
+            --accent: #1fc3ff;
+            --accent-2: #6ee7b7;
+            --border: rgba(255, 255, 255, 0.12);
+            --shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(31, 195, 255, 0.18), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(110, 231, 183, 0.18), transparent 24%),
+                linear-gradient(180deg, #09111c 0%, var(--bg) 100%);
+            color: var(--text);
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 28px 20px;
+            background: rgba(9, 17, 28, 0.86);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid var(--border);
+        }
+
+        nav h1 {
+            margin: 0 0 10px;
+            font-size: 1.55rem;
+        }
+
+        nav p {
+            margin: 0 0 22px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        nav a {
+            display: block;
+            margin: 10px 0;
+            padding: 10px 12px;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            border-color: var(--accent);
+            background: rgba(31, 195, 255, 0.1);
+        }
+
+        main {
+            padding: 28px;
+        }
+
+        .hero,
+        .panel {
+            background: linear-gradient(180deg, rgba(28, 48, 77, 0.92), rgba(19, 34, 56, 0.96));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+        }
+
+        .hero p,
+        .panel p,
+        .panel li {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .hero .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .pill {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .panel {
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--accent), #1b8eff);
+            color: #052033;
+            border-color: transparent;
+            font-weight: 700;
+        }
+
+        .tab {
+            display: none;
+        }
+
+        .tab.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .shot {
+            margin-top: 18px;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .shot img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .shot figcaption {
+            padding: 12px 14px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        code {
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        a.inline {
+            color: var(--accent-2);
+        }
+
+        @media (max-width: 980px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                position: static;
+                height: auto;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            main {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <nav>
+            <h1>NetCredentials Studio</h1>
+            <p>Desktop help for the current public GitHub build maintained by Ayman Elbanhawy / Softwaremile.com.</p>
+            <a href="#overview">Overview</a>
+            <a href="#workflows">Workflows</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#exports">Exports</a>
+            <a href="#troubleshooting">Troubleshooting</a>
+            <a href="#repo">Repository</a>
+        </nav>
+        <main>
+            <section class="hero" id="overview">
+                <h2>Professional Desktop Credential Analysis</h2>
+                <p>NetCredentials Studio provides a Windows-ready interface for authorized live capture review and offline PCAP analysis. The application surfaces credential markers, protocol trends, raw detection logs, and export workflows in a single desktop window.</p>
+                <div class="meta">
+                    <div class="pill">Owner: Ayman Elbanhawy (c) Softwaremile.com</div>
+                    <div class="pill">GUI: PySide6 + pyqtgraph</div>
+                    <div class="pill">Repository: GitHub public main branch</div>
+                </div>
+            </section>
+
+            <section class="panel" id="workflows">
+                <div class="tab-bar">
+                    <button class="tab-button active" data-tab="tab-capture">Live Capture</button>
+                    <button class="tab-button" data-tab="tab-pcap">PCAP Review</button>
+                    <button class="tab-button" data-tab="tab-export">Export</button>
+                    <button class="tab-button" data-tab="tab-help">Help + Repo</button>
+                </div>
+
+                <div class="tab active" id="tab-capture">
+                    <div class="grid">
+                        <div class="card">
+                            <h3>1. Select Interface</h3>
+                            <p>Use <code>Refresh Interfaces</code> to rebuild the list, then choose the adapter that sees the traffic you are authorized to inspect.</p>
+                        </div>
+                        <div class="card">
+                            <h3>2. Optional BPF Filter</h3>
+                            <p>Enter a Berkeley Packet Filter such as <code>tcp</code> or <code>port 80</code> to narrow capture volume.</p>
+                        </div>
+                        <div class="card">
+                            <h3>3. Validate with Probe</h3>
+                            <p><code>Probe 5 Seconds</code> confirms whether packets are visible before a longer session starts.</p>
+                        </div>
+                        <div class="card">
+                            <h3>4. Start Capture</h3>
+                            <p>During capture, the status line, charts, event table, and raw log update continuously.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab" id="tab-pcap">
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Import Existing Evidence</h3>
+                            <p>Choose <code>Import PCAP</code> to parse an existing <code>.pcap</code> or <code>.pcapng</code> file without enabling live capture.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Filter the Session</h3>
+                            <p>Use the protocol dropdown and keyword filter to isolate a protocol, user, address, or other string of interest.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Protect Displayed Secrets</h3>
+                            <p>Enable <code>Hide passwords and secrets</code> to mask secret values while you review the session on screen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab" id="tab-export">
+                    <div class="grid">
+                        <div class="card">
+                            <h3>CSV Export</h3>
+                            <p>Writes the currently filtered rows to a spreadsheet-friendly text file.</p>
+                        </div>
+                        <div class="card">
+                            <h3>JSON Export</h3>
+                            <p>Writes structured event objects that can be reused by scripts or downstream tooling.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Secure Export</h3>
+                            <p>Encrypts the JSON payload and creates a companion <code>.key</code> file beside the output.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab" id="tab-help">
+                    <div class="grid">
+                        <div class="card">
+                            <h3>In-App Help</h3>
+                            <p>The application now includes a <code>Help</code> menu and sidebar buttons that open this HTML document directly.</p>
+                        </div>
+                        <div class="card">
+                            <h3>GitHub Link</h3>
+                            <p>The current public repository is <a class="inline" href="https://github.com/Ayman-Elbanhawy/NetCredentialsStudio">github.com/Ayman-Elbanhawy/NetCredentialsStudio</a>.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Operational Reminder</h3>
+                            <p>Use the software only for authorized auditing and packet capture review.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="screenshots">
+                <h2>Screenshots</h2>
+                <p>The following screenshots reflect the current desktop build and documentation workflow.</p>
+                <figure class="shot">
+                    <img src="images/main-window.png" alt="NetCredentials Studio main window">
+                    <figcaption>Main application window showing capture controls, event table, charts, raw log, and the repository reference line.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="images/help-document.png" alt="NetCredentials Studio HTML help document">
+                    <figcaption>Professional HTML help set with left navigation and tabbed workflow guidance.</figcaption>
+                </figure>
+            </section>
+
+            <section class="panel" id="exports">
+                <h2>Export Paths and Local Data</h2>
+                <ul>
+                    <li>Exports default to the repository <code>exports</code> folder unless you choose another path.</li>
+                    <li>Local settings are stored under <code>NetCredentialsStudioData</code>.</li>
+                    <li>The <code>File</code> menu can open the data and export folders directly in Windows Explorer.</li>
+                </ul>
+            </section>
+
+            <section class="panel" id="troubleshooting">
+                <h2>Troubleshooting</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>No Live Traffic</h3>
+                        <p>Confirm Npcap is installed, choose the correct adapter, and retry from an elevated prompt if necessary.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Empty Imports</h3>
+                        <p>The parser looks for cleartext protocol markers and selected credential-bearing patterns. Encrypted traffic will naturally produce fewer hits.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Help File Missing</h3>
+                        <p>The local help entry point is <code>docs/help/index.html</code>. If the file is missing, restore it from the repository.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="repo">
+                <h2>Repository</h2>
+                <p>Public repository: <a class="inline" href="https://github.com/Ayman-Elbanhawy/NetCredentialsStudio">https://github.com/Ayman-Elbanhawy/NetCredentialsStudio</a></p>
+                <p>Canonical legal license text: root <code>LICENSE</code> file. Repository-facing license summary: <code>LICENSE.md</code>.</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll(".tab-button");
+        const tabs = document.querySelectorAll(".tab");
+
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => {
+                buttons.forEach((item) => item.classList.remove("active"));
+                tabs.forEach((tab) => tab.classList.remove("active"));
+                button.classList.add("active");
+                document.getElementById(button.dataset.tab).classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
